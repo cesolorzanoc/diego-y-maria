@@ -141,6 +141,21 @@ p.txt em{color:var(--rojo)}
 .pase b{display:block;font-family:Fraktur;font-weight:normal;font-size:30px;line-height:1.15;margin:2px 0}
 .pase span{font-family:FellSC;font-size:16px;color:var(--rojo)}
 
+.rsvp{max-width:330px;margin:22px auto 0;text-align:left}
+.rsvp-l{display:block;font-family:FellSC;font-size:14px;letter-spacing:.14em;color:var(--tinta2)}
+.rsvp-in{display:block;width:100%;margin-top:8px;padding:6px 2px 8px;border:0;border-bottom:1.5px solid var(--tinta2);background:transparent;
+  font-family:Fell,Georgia,serif;font-size:21px;color:var(--tinta);outline:none;border-radius:0}
+.rsvp-in:focus{border-bottom-color:var(--rojo)}
+.rsvp-in::placeholder{color:#9b8468;font-style:italic;font-size:17px}
+.rsvp-aviso{display:none;font-family:FellSC;font-size:13.5px;color:var(--rojo);margin-top:6px}
+.rsvp-aviso.on{display:block}
+.rsvp-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:10px}
+.rsvp-op.nums{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
+.rsvp-op button{font-family:Fell,Georgia,serif;font-size:17px;color:var(--tinta);background:rgba(250,240,215,.45);border:1.5px solid var(--oro2);
+  border-radius:999px;padding:11px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rsvp-op button.sel{background:var(--crema);border-color:var(--rojo);color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo)}
+.rsvp-si{display:block;text-align:center;margin-top:22px}
+.rsvp-no{display:block;text-align:center;margin-top:16px;font-family:FellSC;font-size:16px;color:var(--tinta2);text-underline-offset:4px}
 /* final */
 .final{padding-bottom:24px!important}
 .final .nombres{font-family:Fraktur;font-size:48px;line-height:1.05;margin-top:6px}
@@ -261,7 +276,7 @@ p.txt em{color:var(--rojo)}
     <div class="ilu"><img src="../img/arbore_boceto.webp" alt="" loading="lazy" width="1200" height="784"><img class="color" src="../img/arbore.webp" alt="Ilustración del jardín Árbore" loading="lazy" width="1200" height="784"></div>
     <div class="aparece">
       <div class="lugar-n">Árbore · Jardín de eventos</div>
-      <p class="sub" style="margin-top:6px">Cóctel</p>
+      <p class="sub" style="margin-top:6px">Cóctel y fiesta</p>
       <div class="hora" style="margin-top:0">7:00 pm</div>
       <p class="dir">Privada Las Pomas 231, Santa Ana Tepetitlán, Tlaquepaque, Jalisco</p>
       <a class="boton" href="https://maps.google.com/?cid=18247058277489306179" target="_blank" rel="noopener">Cómo llegar</a>
@@ -327,7 +342,15 @@ p.txt em{color:var(--rojo)}
     <div class="ilu vert"><img src="../img/espada_boceto.webp" alt="" loading="lazy" width="800" height="1200"><img class="color" src="../img/espada.webp" alt="Ilustración de la ceremonia con espada" loading="lazy" width="800" height="1200"></div>
     <div class="aparece">
       <div class="pase" id="pase"><small>Este pase es para</small><b id="paseNombre">Nuestros queridos invitados</b><span id="paseLugares"></span></div>
-      <a class="boton" id="wa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+      <div class="rsvp">
+        <label class="rsvp-l" for="nombres">Vuestros nombres</label>
+        <input id="nombres" class="rsvp-in" type="text" autocomplete="name" placeholder="Escribid aquí vuestros nombres">
+        <p class="rsvp-aviso" id="aviso">Por favor, escribid vuestros nombres</p>
+        <p class="rsvp-l" id="cuantosL" style="margin-top:22px">¿Cuántos asistiréis?</p>
+        <div class="rsvp-op" id="cuantos"></div>
+        <a class="boton rsvp-si" id="wa" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
+        <a class="rsvp-no" id="waNo" href="#" target="_blank" rel="noopener">No podré asistir</a>
+      </div>
     </div>
     <svg class="orla" viewBox="0 0 230 26" aria-hidden="true"><path d="M6 13H86M144 13H224" stroke="#b8862a" stroke-width="1.4"/><path d="M2 13l4-3 4 3-4 3z M220 13l4-3 4 3-4 3z" fill="#a8322a"/><path d="M96 13l5-4 5 4-5 4z M124 13l5-4 5 4-5 4z" fill="#2f5c9e" stroke="#2b1c12" stroke-width=".6"/><path d="M115 2c3 3 3.6 6 0 10.5C111.4 8 112 5 115 2z M114 12c-3-1-6-3.5-4.6-6.4 1.4 2 2.4 4.2 4.6 6.4z M116 12c3-1 6-3.5 4.6-6.4-1.4 2-2.4 4.2-4.6 6.4z M111 13h8v1.6h-8z M115 14.6c1 2 2.6 3.2 4 3-2.4 1.6-5.6 1.6-8 0 1.4.2 3-1 4-3z" fill="#d4a338" stroke="#2b1c12" stroke-width=".6"/></svg>
   </section>
@@ -360,8 +383,38 @@ if (inv) {
   if (inv.p) document.getElementById('paseLugares').textContent =
     inv.p === 1 ? '1 lugar reservado en vuestro honor' : inv.p + ' lugares reservados en vuestro honor';
 }
-const msg = '¡Hola! Confirmo asistencia a la boda de Diego y María.' + (inv ? '\nPase: ' + inv.n + (inv.p ? ' (' + inv.p + (inv.p === 1 ? ' lugar)' : ' lugares)') : '') : '');
-document.getElementById('wa').href = 'https://wa.me/' + (WHATSAPP.startsWith('__') ? '' : WHATSAPP) + '?text=' + encodeURIComponent(msg);
+// ---------- confirmación ----------
+const P = inv && inv.p ? inv.p : 2;
+const nombres = document.getElementById('nombres'), cuantos = document.getElementById('cuantos');
+const wa = document.getElementById('wa'), waNo = document.getElementById('waNo'), aviso = document.getElementById('aviso');
+
+let van = P;
+const opciones = P === 1 ? [] : P === 2 ? [[2, 'Iremos los dos'], [1, 'Solo iré yo']]
+  : Array.from({ length: P }, (_, i) => [P - i, String(P - i)]);
+if (!opciones.length) { document.getElementById('cuantosL').style.display = 'none'; cuantos.style.display = 'none'; }
+if (P > 2) { document.getElementById('cuantosL').textContent = '¿Cuántos asistiréis? (de ' + P + ' lugares)'; cuantos.classList.add('nums'); }
+opciones.forEach(([n, t]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.n = n;
+  if (n === van) b.classList.add('sel');
+  b.addEventListener('click', () => { van = n; cuantos.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); armar(); });
+  cuantos.appendChild(b);
+});
+const numWA = WHATSAPP.startsWith('__') ? '' : WHATSAPP;
+function armar() {
+  const nom = nombres.value.trim();
+  const pase = inv ? '\nPase: ' + inv.n : '';
+  const si = (van === 1 ? '¡Hola! Confirmo mi asistencia' : '¡Hola! Confirmamos nuestra asistencia') + ' a la boda de Diego y María.' +
+    '\nNombres: ' + nom + pase + '\nAsistiremos: ' + van + (inv && inv.p ? ' de ' + inv.p : '') + (van === 1 ? ' persona' : ' personas');
+  const no = 'Hola, lamentablemente no podremos asistir a la boda de Diego y María.\nNombres: ' + nom + pase + '\n¡Les deseamos lo mejor!';
+  wa.href = 'https://wa.me/' + numWA + '?text=' + encodeURIComponent(si);
+  waNo.href = 'https://wa.me/' + numWA + '?text=' + encodeURIComponent(no);
+}
+[wa, waNo].forEach(a => a.addEventListener('click', e => {
+  if (!nombres.value.trim()) { e.preventDefault(); aviso.classList.add('on'); nombres.focus(); return; }
+  armar();
+}));
+nombres.addEventListener('input', () => { aviso.classList.remove('on'); armar(); });
+armar();
 
 // ---------- sello ----------
 const sello = document.getElementById('sello'), portada = document.getElementById('portada');
