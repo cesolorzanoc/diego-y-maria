@@ -203,7 +203,7 @@ p.txt em{color:var(--rojo)}
 </svg>
 
 <div id="sello">
-  <div class="para" id="para"><span>Invitación para</span><b id="paraNombre">Nuestros queridos invitados</b></div>
+  <div class="para" id="para"><span id="saludo">Invitación para</span><b id="paraNombre">Nuestros queridos invitados</b></div>
   <button id="abrir" aria-label="Abrir la invitación">
   </button>
   <div class="aviso">Toca el sello para abrir</div>
@@ -371,7 +371,7 @@ p.txt em{color:var(--rojo)}
 const WHATSAPP = '523316923937';           // número con lada, ej. 523312345678
 const BODA = new Date('2027-03-14T17:00:00-06:00');
 // pases: ?i=codigo  →  { n: nombre, p: lugares }
-const INVITADOS = {"ejemplo":{"n":"Familia Solórzano Castro","p":4}};
+const INVITADOS = {"ejemplo":{"n": "Familia Solórzano Castro", "p": 4},"maria-y-diego":{"n": "María y Diego", "p": 2}};
 
 // ---------- pase personalizado ----------
 const q = new URLSearchParams(location.search);
@@ -379,6 +379,7 @@ let inv = INVITADOS[(q.get('i') || decodeURIComponent(location.hash.slice(1)) ||
 if (!inv && q.get('n')) inv = { n: q.get('n'), p: parseInt(q.get('p')) || 0 };
 if (inv) {
   document.getElementById('paraNombre').textContent = inv.n;
+  document.getElementById('saludo').textContent = inv.s || (inv.p === 1 ? 'Con cariño para' : 'Queridos');
   document.getElementById('paseNombre').textContent = inv.n;
   if (inv.p) document.getElementById('paseLugares').textContent =
     inv.p === 1 ? '1 lugar reservado en vuestro honor' : inv.p + ' lugares reservados en vuestro honor';
